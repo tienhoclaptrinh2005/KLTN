@@ -1,0 +1,70 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Office temporary files
+~$*.docx
+~WRL*.tmp
+*.tmp
+
+# Java
+**/target/
+*.class
+
+# Node / Next.js
+**/node_modules/
+**/.next/
+**/out/
+**/.turbo/
+
+# Python
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+*.py[cod]
+
+# Coverage and logs
+**/coverage/
+**/.coverage
+*.log
+
+# Research data and generated artifacts: retain README/.gitkeep only
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/simulated/*
+!data/simulated/.gitkeep
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/rasters/*
+!artifacts/rasters/.gitkeep
+artifacts/vector/*
+!artifacts/vector/.gitkeep
+artifacts/metrics/*
+!artifacts/metrics/.gitkeep
+artifacts/map-layers/*
+!artifacts/map-layers/.gitkeep
+research/results/*
+!research/results/.gitkeep
+research/figures/*
+!research/figures/.gitkeep
+
+# Local database volumes and backups
+.docker-data/
+backups/
