@@ -4,7 +4,7 @@ GuardBatXat là nguyên mẫu WebGIS hỗ trợ phân tích phương án sơ tá
 
 ## Trạng thái hiện tại
 
-Mốc cơ sở ngày 12/12/2026: repository mới ở giai đoạn lập kế hoạch và dựng cấu trúc; chưa có ứng dụng chạy được, migration, dữ liệu đã kiểm chứng hay kết quả thực nghiệm. Trạng thái tiến độ là **có rủi ro nhưng còn khả năng phục hồi** nếu khóa phạm vi P0 và hoàn thành cổng dữ liệu ngày 10/01/2027.
+Ngày 14/12/2026, Phase 1 foundation đã chạy được: Next.js/Leaflet → Spring Boot modular monolith → PostgreSQL/PostGIS và Python batch package. Build/test ba workspace cùng lát cắt health đầu-cuối đã pass. Dự án vẫn **có rủi ro dữ liệu**: chưa có ranh giới, DEM, OSM, inventory sạt lở hoặc điểm trú được xác minh, nên chưa có kết quả nguy cơ/định tuyến/thực nghiệm để công bố.
 
 Hai tuyến bàn giao được quản lý riêng:
 
@@ -36,14 +36,67 @@ GuardBatXat/
 - [Kiến trúc](docs/ARCHITECTURE.md)
 - [Công nghệ](docs/TECH_STACK.md)
 - [Thiết kế dữ liệu](docs/DATABASE_DESIGN.md)
+- [Use cases và role](docs/USE_CASES.md)
+- [Ma trận role-permission](docs/ROLE_PERMISSION_MATRIX.md)
+- [Thiết kế bảo mật](docs/SECURITY_DESIGN.md)
+- [Đặc tả API](docs/API_SPECIFICATION.md)
 - [Lộ trình](docs/ROADMAP.md)
 - [Danh sách công việc](docs/TASKS.md)
 - [Trạng thái dự án](docs/PROJECT_STATUS.md)
 - [Sổ đăng ký rủi ro](docs/RISK_REGISTER.md)
 
-## Bắt đầu phát triển
+## Chạy local
 
-Chưa có lệnh chạy vì các ứng dụng chưa được bootstrap. Công việc kế tiếp là hoàn thành Phase 1 theo [TASKS.md](docs/TASKS.md): Maven Wrapper và backend health check, PostGIS bằng Docker Compose, Python package tối thiểu, Next.js shell và kiểm thử kết nối đầu-cuối.
+Yêu cầu: Java 21, Node 24, pnpm 11.25, Python 3.11 và Docker Desktop.
 
-Mọi dữ liệu mô phỏng phải gắn nhãn `SIMULATED`; dữ liệu chưa xác minh không được trình bày như dữ liệu thực tế.
-"# KLTN" 
+```powershell
+# 1. PostgreSQL/PostGIS
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+docker compose up -d postgis
+docker compose ps
+
+# 2. Backend (terminal riêng)
+Set-Location backend
+.\mvnw.cmd spring-boot:run
+
+# 3. Frontend (terminal riêng, từ repository root)
+Set-Location frontend
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Mở `http://localhost:3000`. Health trực tiếp ở `http://localhost:8080/api/v1/system/health` và qua frontend proxy ở `http://localhost:3000/backend/api/v1/system/health`.
+
+Python batch foundation:
+
+```powershell
+Set-Location ml-engine
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv\Scripts\guardbatxat-ml.exe --help
+```
+
+## Cổng kiểm tra
+
+```powershell
+# Backend unit + Testcontainers integration
+Set-Location backend
+.\mvnw.cmd verify
+
+# Frontend
+Set-Location ..\frontend
+pnpm peers check
+pnpm lint
+pnpm typecheck
+pnpm build
+
+# Python
+Set-Location ..\ml-engine
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m mypy src tests
+```
+
+Mọi dữ liệu mô phỏng phải gắn nhãn `SIMULATED`; dữ liệu chưa xác minh không được trình bày như dữ liệu thực tế. Mật khẩu trong `.env.example` chỉ dành cho local và phải được thay ở môi trường khác.

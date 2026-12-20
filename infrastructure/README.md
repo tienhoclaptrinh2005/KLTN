@@ -1,3 +1,3 @@
 # Infrastructure
 
-Chứa cấu hình Docker, Nginx và monitoring. Không commit secret hoặc volume dữ liệu. Docker Compose root sẽ được tạo trong Phase 1 sau khi pin image PostGIS.
+Docker Compose foundation nằm tại `../docker-compose.yml`; image PostgreSQL 17/PostGIS 3.5 đã pin digest và có healthcheck. Thư mục này dành cho cấu hình Nginx/monitoring ở giai đoạn demo. Không commit secret, backup hoặc volume dữ liệu.

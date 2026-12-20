@@ -9,13 +9,13 @@ Baseline này được chốt ngày 12/12/2026 cho tới code freeze 24/03/2027.
 | Java | 21 LTS | Đã có Java 21.0.8 trong máy phát triển |
 | Spring Boot | 3.5.16 | Tương thích Java 17–25; giữ dòng 3.5 theo đặc tả |
 | Spring Modulith | 1.4.14 | Dòng 1.4 biên dịch với Boot 3.5; 1.4.14 là bản cuối của nhánh 1.x |
-| Maven | Wrapper 3.9.x | Máy chưa có Maven; wrapper loại bỏ phụ thuộc cài đặt toàn cục; Boot yêu cầu Maven ≥ 3.6.3 |
-| PostgreSQL/PostGIS | Mục tiêu PostgreSQL 17 + PostGIS 3.5 | Xác minh image/tag và pin digest trong task FND-DB-001 |
+| Maven | Wrapper 3.9.11 | Máy không cần Maven toàn cục; wrapper đã được kiểm thử với Java 21 |
+| PostgreSQL/PostGIS | PostgreSQL 17.5 + PostGIS 3.5 | `postgis/postgis:17-3.5` đã pin digest trong Compose và Testcontainers |
 | Node.js | 24.18.0 | Đã có; cao hơn mức tối thiểu 20.9 của Next.js hiện hành |
 | pnpm | 11.25.0 | Đã có; dùng lockfile để tái lập |
-| Next.js | App Router, pin exact stable khi bootstrap | Không dùng `latest` trôi nổi sau khi sinh lockfile |
+| Next.js | 16.5.1, App Router | Pin exact cùng React 19.3.1 và lockfile pnpm |
 | Python | 3.11.6 | Đã có; phù hợp hệ sinh thái GIS/ML, pin dependency bằng lockfile |
-| Docker | CLI 29.7.2, Compose 5.5.0 | Đã có nhưng daemon chưa chạy tại thời điểm kiểm tra |
+| Docker | CLI 29.7.2, Compose 5.5.0 | Daemon hoạt động; Compose PostGIS healthcheck đã pass ngày 14/12/2026 |
 
 Nguồn kiểm tra tương thích:
 
@@ -40,7 +40,7 @@ NumPy, Pandas, GeoPandas, Rasterio, Shapely, PyProj, OSMnx, NetworkX, scikit-lea
 
 ## 4. Frontend P0
 
-Next.js App Router, TypeScript strict, Tailwind CSS, Leaflet/React Leaflet, TanStack Query, React Hook Form, Zod và Recharts. Zustand chỉ thêm khi state dùng chung thực sự vượt khả năng URL/server state/local component state.
+Foundation đã pin Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Leaflet 1.9.4, React Leaflet 5.0.0 và ESLint 9.39.5. TanStack Query, React Hook Form, Zod và Recharts chỉ thêm cùng use case thực tế. Zustand chỉ thêm khi state dùng chung thực sự vượt khả năng URL/server state/local component state.
 
 ## 5. Hạ tầng theo mức ưu tiên
 
@@ -50,8 +50,9 @@ Next.js App Router, TypeScript strict, Tailwind CSS, Leaflet/React Leaflet, TanS
 
 Caffeine/Redis chỉ được thêm sau benchmark. Demo công khai ban đầu là read-only; chức năng ghi dữ liệu không được mở ra Internet trước khi hoàn thiện xác thực, phân quyền và kiểm tra upload.
 
-## 6. Môi trường cần khắc phục
+## 6. Trạng thái toolchain foundation
 
-- Khởi động Docker Desktop trước task PostGIS/Testcontainers.
-- Tạo Maven Wrapper trong backend thay cho yêu cầu cài Maven toàn cục.
-- Pin Node/Next/pnpm và Python dependency ngay khi bootstrap để tránh drift tới tháng 03/2027.
+- Docker Desktop, Compose PostGIS và Testcontainers đã chạy thành công.
+- Maven Wrapper, pnpm lockfile và Python `requirements.lock` đã được tạo.
+- Python foundation pin Pytest 9.2.0, Ruff 0.17.7 và MyPy 2.4.1; các thư viện GIS/ML nặng chỉ thêm cùng task sử dụng để tránh binary stack không cần thiết.
+- ESLint 9 được giữ vì plugin của `eslint-config-next` 16.5.1 chưa chấp nhận ESLint 10; peer dependency check hiện sạch.

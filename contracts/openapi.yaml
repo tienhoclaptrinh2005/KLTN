@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: GuardBatXat API
+  version: 0.1.0
+  description: >-
+    Foundation API for the GuardBatXat research prototype. It is not an
+    official warning or evacuation-command system.
+servers:
+  - url: http://localhost:8080
+    description: Local backend
+paths:
+  /actuator/health:
+    get:
+      operationId: getActuatorHealth
+      summary: Check backend liveness/readiness
+      tags: [System]
+      responses:
+        "200":
+          description: Backend is available
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+  /api/v1/system/health:
+    get:
+      operationId: getSystemHealth
+      summary: Check the backend-to-PostGIS vertical slice
+      tags: [System]
+      responses:
+        "200":
+          description: Backend, PostgreSQL and PostGIS are available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemHealth"
+        "503":
+          description: Database or PostGIS is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SystemHealth"
+components:
+  schemas:
+    SystemHealth:
+      type: object
+      required: [status, database, postgis, checkedAt]
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN]
+        database:
+          type: string
+          enum: [UP, DOWN]
+        postgis:
+          type: string
+          enum: [UP, DOWN, UNKNOWN]
+        spatialReferenceId:
+          type: [integer, "null"]
+          examples: [4326]
+        checkedAt:
+          type: string
+          format: date-time

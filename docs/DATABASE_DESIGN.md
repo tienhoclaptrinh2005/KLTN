@@ -17,8 +17,8 @@ Tài liệu này định nghĩa quyền sở hữu và thứ tự triển khai b
 
 | Mô-đun | Bảng dự kiến sở hữu |
 | --- | --- |
-| identity | `users`, `roles`, `user_roles`, `refresh_tokens`, `audit_logs`, `idempotency_keys` |
-| datacatalog | `study_areas`, `data_sources`, `dataset_versions`, `dataset_files` |
+| identity | `users`, `roles`, `permissions`, `user_roles`, `role_permissions`, `refresh_tokens`, `audit_logs`, `idempotency_keys` |
+| datacatalog | `study_areas`, `data_sources`, `dataset_versions`, `dataset_sources`, `dataset_files`, `publication_requests`, `publication_reviews`, `publication_status_history` |
 | hazard | `landslide_events`, `rainfall_records`, `model_runs`, `model_metrics`, `hazard_layers` |
 | shelter | `population_areas`, `population_groups`, `shelters` |
 | evacuation | `road_nodes`, `road_edges`, `road_edge_hazards`, `evacuation_plans`, `evacuation_routes`, `shelter_allocations` |
@@ -30,11 +30,16 @@ Mô-đun khác không được dùng repository/entity nội bộ. Truy vấn đ
 
 ### Wave 1 — Foundation
 
-- Bật extension `postgis`.
+- Bật extension `postgis` và `pgcrypto`.
+- Nền RBAC: `users`, `roles`, `permissions`, hai bảng liên kết và refresh token dạng hash.
+- Audit/idempotency: không lưu token/payload bí mật; khóa theo principal + operation + request hash.
 - `study_areas`: tên, phiên bản địa giới, `MultiPolygon(4326)`, nguồn, trạng thái xác minh.
 - `data_sources`: nguồn, URL/citation, license, đơn vị cung cấp.
 - `dataset_versions`: loại dữ liệu, version, checksum/manifest, trạng thái `DRAFT|VALIDATED|PUBLISHED|RETIRED`.
 - `dataset_files`: object key/local path, media type, size, checksum, CRS/resolution metadata.
+- Publication workflow: request, review và lịch sử trạng thái; Admin không có `publication:review` mặc định.
+
+Wave này tạo schema để giữ hợp đồng dữ liệu và phân quyền nhất quán, nhưng endpoint ghi vẫn bị deny cho tới khi JWT, ownership policy và integration test tương ứng hoàn thành.
 
 ### Wave 2 — Hazard và graph vertical slice
 
@@ -58,9 +63,12 @@ Mô-đun khác không được dùng repository/entity nội bộ. Truy vấn đ
 - `simulation_runs` và `experiment_results`: input versions, config hash, commit SHA, timestamps, metrics/artifact URI.
 - `simulation_jobs` chỉ tạo khi thời gian chạy thực tế cần xử lý bất đồng bộ.
 
-### Wave 5 — Security/operations
+### Wave 5 — Kích hoạt auth/operations
 
-Chỉ triển khai `users`, token, audit và idempotency khi luồng ghi/admin được mở. Demo read-only không được trì hoãn vì phần này, nhưng không được mở endpoint ghi công khai trước khi hoàn thành.
+- JWT access/refresh rotation, method security và security-version invalidation.
+- Quan hệ research group/resource grant chỉ tạo cùng use case chia sẻ tài nguyên.
+- Quan hệ Operator → study area/geometry chỉ tạo cùng use case vận hành địa phương.
+- Demo read-only không bị trì hoãn bởi auth, nhưng không mở endpoint ghi trước khi test permission, ownership, geographic scope và idempotency hoàn thành.
 
 ## 4. Constraint và index bắt buộc
 

@@ -1,6 +1,6 @@
 # Backlog điều hành
 
-Cập nhật: 12/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
+Cập nhật: 14/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
 
 ## 1. Việc đã hoàn thành
 
@@ -10,6 +10,7 @@ Cập nhật: 12/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CON
 | PLN-002 | P0 | DONE | Đối chiếu Master Prompt và đề cương khóa luận | Phát hiện xung đột ML bắt buộc vs không bắt buộc; tạo scope hai tầng |
 | PLN-003 | P0 | DONE | Tạo cấu trúc monorepo và tài liệu điều hành | README, AGENTS, overview, architecture, stack, DB, roadmap, tasks, status, risk |
 | PLN-004 | P0 | DONE | Lưu Master Prompt vào repository | `docs/MASTER_SPECIFICATION.md` |
+| FND-SEC-001 | P0 | DONE | Thiết kế actor, role-permission, API và security foundation | Use case, matrix, `SECURITY_DESIGN.md`, OpenAPI và ADR-0004 thống nhất 5 nhóm người dùng |
 
 ## 2. Sprint phục hồi 12–21/12/2026
 
@@ -17,15 +18,15 @@ Cập nhật: 12/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CON
 | --- | --- | --- | --- | --- | --- |
 | GOV-001 | P0 | NEXT | 14/12 | Xin GVHD xác nhận scope hai tầng và gate ML | Có quyết định GO/NO-GO rule bằng văn bản; cập nhật ADR-0003 |
 | DAT-001 | P0 | NEXT | 14/12 | Lập data inventory và data gap matrix | Mỗi nguồn có owner, URL/citation, license, CRS, độ phân giải, trạng thái truy cập |
-| FND-BE-001 | P0 | NEXT | 16/12 | Bootstrap Spring Boot + Maven Wrapper | Java 21; Boot 3.5.16; Modulith 1.4.14; build/test pass |
-| FND-BE-002 | P0 | TODO | 17/12 | Tạo module package/API và ArchitectureTest | `ApplicationModules.verify()` pass; không circular dependency |
-| FND-DB-001 | P0 | NEXT | 17/12 | Docker Compose PostgreSQL/PostGIS | Pin image; healthcheck pass; extension PostGIS hoạt động |
-| FND-DB-002 | P0 | TODO | 18/12 | Flyway foundation migration | Tạo extension + catalog foundation; migration test pass |
-| FND-PY-001 | P0 | TODO | 18/12 | Bootstrap Python package/pipeline shell | Lockfile, CLI `--help`, pytest smoke pass |
-| FND-FE-001 | P0 | TODO | 19/12 | Bootstrap Next.js/TS/Tailwind | pnpm lock; lint, type-check, build pass |
-| FND-E2E-001 | P0 | TODO | 20/12 | Health endpoints và kết nối FE–BE–DB | Web hiển thị health; API đọc PostGIS; lỗi có trạng thái rõ |
-| FND-CI-001 | P0 | TODO | 21/12 | CI tối thiểu cho 3 workspace | Maven test, pytest, pnpm lint/typecheck/build chạy trên PR/push |
-| FND-DOC-001 | P0 | TODO | 21/12 | Cập nhật lệnh chạy và kết quả build/test | README/STATUS phản ánh đúng trạng thái thực tế |
+| FND-BE-001 | P0 | DONE | 16/12 | Bootstrap Spring Boot + Maven Wrapper | Java 21; Boot 3.5.16; Modulith 1.4.14; Maven `verify` pass |
+| FND-BE-002 | P0 | DONE | 17/12 | Tạo module package/API và ArchitectureTest | `ApplicationModules.verify()` pass; không circular dependency |
+| FND-DB-001 | P0 | DONE | 17/12 | Docker Compose PostgreSQL/PostGIS | Image 17-3.5 pin digest; Compose health `healthy`; PostGIS 3.5 hoạt động |
+| FND-DB-002 | P0 | DONE | 18/12 | Flyway foundation migration | 3 migration tạo extension, RBAC, catalog/publication và least privilege; Testcontainers pass |
+| FND-PY-001 | P0 | DONE | 18/12 | Bootstrap Python package/pipeline shell | Lockfile, CLI `--help`, 3 pytest, Ruff và MyPy pass |
+| FND-FE-001 | P0 | DONE | 19/12 | Bootstrap Next.js/TS/Tailwind | pnpm lock; peer check, lint, type-check và production build pass |
+| FND-E2E-001 | P0 | DONE | 20/12 | Health endpoints và kết nối FE–BE–DB | Direct/proxy health `UP`, SRID 4326, web 200; anonymous admin 403 |
+| FND-CI-001 | P0 | DONE | 21/12 | CI tối thiểu cho 3 workspace | Workflow PR/push đã tạo; các lệnh tương đương pass local, remote run chờ push |
+| FND-DOC-001 | P0 | DONE | 21/12 | Cập nhật lệnh chạy và kết quả build/test | README/STATUS và tài liệu thiết kế phản ánh foundation thực tế |
 
 ## 3. GIS và MVP đến 10/01/2027
 

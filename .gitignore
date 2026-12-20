@@ -25,6 +25,7 @@ Thumbs.db
 **/.next/
 **/out/
 **/.turbo/
+**/*.tsbuildinfo
 
 # Python
 **/.venv/
@@ -32,6 +33,7 @@ Thumbs.db
 **/.pytest_cache/
 **/.mypy_cache/
 **/.ruff_cache/
+**/*.egg-info/
 *.py[cod]
 
 # Coverage and logs
