@@ -42,6 +42,7 @@ Thumbs.db
 *.log
 
 # Research data and generated artifacts: retain README/.gitkeep only
+/GIS/
 data/raw/*
 !data/raw/.gitkeep
 data/interim/*
