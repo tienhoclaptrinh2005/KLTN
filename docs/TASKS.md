@@ -1,6 +1,6 @@
 # Backlog điều hành
 
-Cập nhật: 21/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
+Cập nhật: 25/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
 
 ## 1. Việc đã hoàn thành
 
@@ -25,7 +25,7 @@ Cập nhật: 21/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CON
 | FND-PY-001 | P0 | DONE | 18/12 | Bootstrap Python package/pipeline shell | Lockfile, CLI `--help`, 3 pytest, Ruff và MyPy pass |
 | FND-FE-001 | P0 | DONE | 19/12 | Bootstrap Next.js/TS/Tailwind | pnpm lock; peer check, lint, type-check và production build pass |
 | FND-E2E-001 | P0 | DONE | 20/12 | Health endpoints và kết nối FE–BE–DB | Direct/proxy health `UP`, SRID 4326, web 200; anonymous admin 403 |
-| FND-CI-001 | P0 | NEXT | 21/12 | Khắc phục và xác minh CI tối thiểu cho 3 workspace | Local Python test/Ruff/MyPy pass; remote run đầu lỗi trước test do Python `3.11.6` không có trên Ubuntu 26.04; chỉ DONE khi rerun cả 3 job xanh |
+| FND-CI-001 | P0 | DONE | 21/12 | Khắc phục và xác minh CI tối thiểu cho 3 workspace | GitHub Actions run `51798343013` pass cả Backend, Python và Frontend trên commit `761d1b1` |
 | FND-DOC-001 | P0 | DONE | 21/12 | Cập nhật lệnh chạy và kết quả build/test | README/STATUS và tài liệu thiết kế phản ánh foundation thực tế |
 
 ## 3. GIS và MVP đến 10/01/2027
