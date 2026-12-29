@@ -1,6 +1,6 @@
 # Backlog điều hành
 
-Cập nhật: 25/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
+Cập nhật: 29/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CONDITIONAL`, `DEFERRED`.
 
 ## 1. Việc đã hoàn thành
 
@@ -32,7 +32,7 @@ Cập nhật: 25/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CON
 
 | ID | P | Trạng thái | Hạn | Công việc | Tiêu chí nghiệm thu |
 | --- | --- | --- | --- | --- | --- |
-| GIS-001 | P0 | TODO | 23/12 | Xác minh ranh giới xã mới | Geometry valid, nguồn/pháp lý/phiên bản, không nhầm huyện cũ |
+| GIS-001 | P0 | TODO | 23/12 | Xác minh ranh giới xã mới | Đã copy 5 tệp ranh giới ứng viên, SHA-256 trùng nguồn; còn phải lọc đúng xã, đối chiếu địa giới chính thức, kiểm tra geometry/phiên bản và không nhầm huyện cũ |
 | GIS-002 | P0 | TODO | 27/12 | Import DEM và dẫn xuất slope | CRS/grid/NoData/metadata được kiểm tra; artifact versioned |
 | GIS-003 | P0 | TODO | 30/12 | Tải và kiểm tra mạng OSM | Báo cáo topology/connectivity/direction/access; graph v0 |
 | GIS-004 | P0 | TODO | 02/01 | Import graph vào PostGIS | Node/edge count, geometry/index, version và checksum |

@@ -4,6 +4,25 @@ Ngày lập baseline: **12/12/2026**. Mốc nguyên mẫu: **31/03/2027**. Kế 
 
 **Cập nhật 14/12/2026:** cổng kỹ thuật P1 Foundation đã đạt (build/test ba workspace, PostGIS health, ArchitectureTest và E2E health). Hai việc P0 Recovery còn mở là quyết định scope với GVHD và data inventory; hoàn thành foundation không được hiểu là đã có dữ liệu hay kết quả nghiên cứu.
 
+## Kế hoạch thực thi cập nhật 29/12/2026
+
+Các hạn GIS-001 (23/12) và GIS-002 (27/12) đã qua; bảng dưới là thứ tự phục hồi đề xuất, không phải bằng chứng các đầu ra đã hoàn thành. Mốc 09/01 chỉ là MVP trên dữ liệu Bát Xát khi ranh giới và graph qua kiểm tra; nếu chưa đạt, báo GVHD và chỉ demo kỹ thuật với dữ liệu ứng viên được gắn nhãn.
+
+| Cửa sổ | Task | Đầu ra kiểm chứng để chuyển bước |
+| --- | --- | --- |
+| 29–31/12 | GOV-001, DAT-001 | GVHD trả lời phạm vi P0-A/P0-B; inventory ưu tiên ranh giới, DEM, OSM, sạt lở, điểm trú với nguồn, license, checksum, CRS, độ phủ và gap |
+| 01–04/01 | GIS-001, GIS-002, GIS-003 | Ranh giới xã hiện hành có nguồn được kiểm chứng; báo cáo sai khác với 5 đơn vị cũ; DEM/land cover phủ đủ vùng, NoData rõ; graph OSM có báo cáo topology, hướng và khả năng tiếp cận |
+| 05–09/01 | GIS-004, ROUTE-001/002, WEB-001 | Graph versioned trong PostGIS; Dijkstra qua đồ thị nhỏ; API GeoJSON trả tuyến/không có tuyến; WebGIS hiển thị route, phiên bản và disclaimer |
+| 10/01 | GATE-001/002 | GO/NO-GO bằng chứng cho ML; điểm trú/sức chứa được phân loại VERIFIED, CANDIDATE hoặc SIMULATED |
+| 11–24/01 | HAZ-010, SHEL-010; ML-010 chỉ khi GO | Chỉ số nguy cơ tương đối và edge exposure versioned; điểm trú ứng viên có nguồn; nếu ML GO thì LR/RF qua spatial CV và kiểm tra leakage |
+| 25/01–07/02 | ROUTE-010/011, WEB-010 | Cùng graph/hazard version so sánh tuyến ngắn nhất với đa tiêu chí; đường đóng không sửa graph gốc; UI có chỉ số và trường hợp vô tuyến |
+| 08–14/02 | FREEZE-001, THESIS-010 | Đóng băng dataset, graph, hazard, trọng số, seed, commit; bản thảo phương pháp chỉ dùng số liệu tái lập được |
+| 15–28/02 | ALLOC-010, SIM-010, RELEASE-THESIS | Greedy không vượt sức chứa, báo phần chưa bố trí; kịch bản lưu đầu vào; bản khóa luận ứng viên qua build/test và có minh chứng |
+| 01–15/03 | WEB-020, EXP-001 | Tích hợp bốn mô-đun; thực nghiệm baseline, sensitivity và bảng/figure từ raw results cùng phiên bản đầu vào |
+| 16–31/03 | DEPLOY-001, QA-001, RELEASE-001 | Demo read-only qua HTTPS, CI xanh, hồi quy/smoke, artifact/backup, video và tag V1.0; 25–31/03 là buffer |
+
+Quy tắc điều chỉnh: khi dữ liệu sạt lở không đạt gate, giữ risk-index và không công bố metric ML; khi sức chứa chưa có nguồn, chỉ mô phỏng có nhãn; khi ranh giới chưa xác minh, không công bố kết quả nghiên cứu theo xã mới. Mọi trượt mốc 09/01 hoặc 28/02 phải được ghi trong `PROJECT_STATUS.md` và thống nhất với GVHD.
+
 ## 1. Nguyên tắc giữ tiến độ
 
 1. Hoàn thành P0-A khóa luận trước; ML không được chặn luồng nguy cơ tương đối → định tuyến → WebGIS.

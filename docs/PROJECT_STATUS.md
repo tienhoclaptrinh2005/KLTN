@@ -1,6 +1,6 @@
 # Trạng thái dự án
 
-**Cập nhật:** 25/12/2026, Asia/Ho_Chi_Minh
+**Cập nhật:** 29/12/2026, Asia/Ho_Chi_Minh
 
 **Tình trạng chung:** 🟡 Có rủi ro dữ liệu — Phase 1 foundation chạy đầu-cuối ở local và GitHub Actions ba job đã xanh trên commit `761d1b1`. Đã có gói GIS tiếp nhận cục bộ và inventory nguồn, nhưng chưa có dataset Bát Xát được xác minh/publish; hạn 31/03/2027 vẫn phụ thuộc việc chốt scope/GVHD và cổng dữ liệu ngày 10/01.
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | Phạm vi/nghiên cứu | Vàng | Có đề cương V3, bản khóa luận và Master Specification; tồn tại xung đột ML | GVHD duyệt scope hai tầng và gate |
 | Repository/kiến trúc | Xanh | Monorepo, ADR, Spring Modulith boundary và ArchitectureTest đã chạy | Giữ boundary khi thêm vertical slice |
-| Dữ liệu GIS | Vàng | `/GIS/` local có 6.810 tệp, 7.916.777.042 byte, catalog/checksum nguồn; chưa có dataset được xác minh/publish | Chuẩn hóa inventory; xác minh ranh giới xã Bát Xát mới, DEM và OSM |
+| Dữ liệu GIS | Vàng | `/GIS/` local có 6.810 tệp; đã copy đủ 5 tệp `BatXat_moi_2.*` vào `data/raw/boundary/batxat_moi_2/` và đối chiếu SHA-256; chưa xác minh/publish ranh giới | Hoàn thành inventory; xác minh ranh giới xã Bát Xát mới, DEM và OSM |
 | Backend | Xanh foundation | Boot 3.5.16/Modulith 1.4.14; Flyway, deny-default, health và 4 tests pass | Chỉ thêm use case theo task dữ liệu |
 | Frontend | Xanh foundation | Next 16.5.1/Leaflet; lint, type-check, build và health proxy pass | Thêm boundary đã xác minh, không vẽ giả |
 | Python GIS/ML | Xanh foundation | Package/CLI/manifest validation; 3 tests, Ruff, MyPy pass | DAT-001 rồi mới thêm GIS dependency/pipeline |
@@ -32,6 +32,7 @@
 - Tạo CI ba workspace và xác minh lát cắt Frontend → Backend → PostgreSQL/PostGIS.
 - Sửa cấu hình Python 3.11 cho runner GitHub; ba job của run `51798343013` đều pass.
 - Chuyển gói GIS tiếp nhận sang `/GIS/` bị Git bỏ qua, đối chiếu hai bộ ranh giới và xác định ứng viên phạm vi xã Bát Xát mới.
+- Copy bộ shapefile ranh giới ứng viên vào `data/raw/boundary/batxat_moi_2/`; 5/5 tệp trùng SHA-256 với nguồn và được Git bỏ qua.
 
 ## 3. Kiểm kê môi trường
 
@@ -50,11 +51,12 @@
 2. **Ranh giới xã mới:** `BatXat_moi_2` có một polygon OSM `Xã Bát Xát` phù hợp tên/phạm vi hiện hành; union năm đơn vị cũ trong `BatXat(moi)1` là lớp đối chứng. Cả hai vẫn là ứng viên cho tới khi geometry được đối chiếu nguồn chính thức theo địa giới 01/07/2025.
 3. **Sạt lở lịch sử:** chưa biết số lượng, chất lượng tọa độ, license và khả năng spatial CV.
 4. **Điểm trú/sức chứa:** chưa có danh sách xác minh; allocation có thể chỉ là mô phỏng.
+5. **Tiến độ GIS:** hạn GIS-001 (23/12) và GIS-002 (27/12) đã qua trong khi bước xác minh dữ liệu chưa đạt; cần kế hoạch phục hồi và báo GVHD nếu mốc MVP 09/01 không khả thi.
 
 ## 5. Việc ưu tiên tiếp theo
 
 1. GOV-001: xin GVHD xác nhận scope hai tầng/gate ML; ADR-0003 vẫn `Proposed`.
-2. DAT-001: lập inventory/gap matrix có nguồn, license, CRS, resolution và trạng thái truy cập.
+2. DAT-001: lập inventory/gap matrix có nguồn, license, CRS, resolution và trạng thái truy cập; ưu tiên ranh giới, DEM, OSM, kiểm kê sạt lở và điểm trú.
 3. GIS-001: chỉ import ranh giới xã mới sau khi nguồn và địa giới 01/07/2025 được xác minh.
 4. GIS-002/GIS-003: DEM/slope và graph OSM theo metadata/version/checksum.
 5. Không mở endpoint ghi/JWT hoặc tính hazard/route trước dữ liệu đầu vào tương ứng.
