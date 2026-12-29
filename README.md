@@ -41,6 +41,7 @@ GuardBatXat/
 - [Thiết kế bảo mật](docs/SECURITY_DESIGN.md)
 - [Đặc tả API](docs/API_SPECIFICATION.md)
 - [Lộ trình](docs/ROADMAP.md)
+- [Kế hoạch triển khai chi tiết](docs/IMPLEMENTATION_PLAN.md)
 - [Danh sách công việc](docs/TASKS.md)
 - [Trạng thái dự án](docs/PROJECT_STATUS.md)
 - [Sổ đăng ký rủi ro](docs/RISK_REGISTER.md)

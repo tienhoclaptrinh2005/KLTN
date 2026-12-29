@@ -1,5 +1,7 @@
 # Lộ trình hoàn thành GuardBatXat
 
+Checklist theo task, phụ thuộc và tiêu chí nghiệm thu nằm trong [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+
 Ngày lập baseline: **12/12/2026**. Mốc nguyên mẫu: **31/03/2027**. Kế hoạch giả định một sinh viên phát triển chính, có Codex hỗ trợ và GVHD/chuyên gia duyệt các quyết định khoa học.
 
 **Cập nhật 14/12/2026:** cổng kỹ thuật P1 Foundation đã đạt (build/test ba workspace, PostGIS health, ArchitectureTest và E2E health). Hai việc P0 Recovery còn mở là quyết định scope với GVHD và data inventory; hoàn thành foundation không được hiểu là đã có dữ liệu hay kết quả nghiên cứu.

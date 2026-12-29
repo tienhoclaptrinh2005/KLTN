@@ -10,6 +10,7 @@ Cập nhật: 29/12/2026. Trạng thái: `DONE`, `NEXT`, `TODO`, `BLOCKED`, `CON
 | PLN-002 | P0 | DONE | Đối chiếu Master Prompt và đề cương khóa luận | Phát hiện xung đột ML bắt buộc vs không bắt buộc; tạo scope hai tầng |
 | PLN-003 | P0 | DONE | Tạo cấu trúc monorepo và tài liệu điều hành | README, AGENTS, overview, architecture, stack, DB, roadmap, tasks, status, risk |
 | PLN-004 | P0 | DONE | Lưu Master Prompt vào repository | `docs/MASTER_SPECIFICATION.md` |
+| PLN-005 | P0 | DONE | Lập kế hoạch thực thi chi tiết từ trạng thái 29/12 | `docs/IMPLEMENTATION_PLAN.md` nêu phụ thuộc, đầu ra, gate dữ liệu/bảo mật, kiểm thử và mốc khóa luận/V1.0; phụ thuộc PROJECT_STATUS, TASKS, ROADMAP, Master Specification và ADR |
 | FND-SEC-001 | P0 | DONE | Thiết kế actor, role-permission, API và security foundation | Use case, matrix, `SECURITY_DESIGN.md`, OpenAPI và ADR-0004 thống nhất 5 nhóm người dùng |
 
 ## 2. Sprint phục hồi 12–21/12/2026

@@ -33,6 +33,7 @@
 - Sửa cấu hình Python 3.11 cho runner GitHub; ba job của run `51798343013` đều pass.
 - Chuyển gói GIS tiếp nhận sang `/GIS/` bị Git bỏ qua, đối chiếu hai bộ ranh giới và xác định ứng viên phạm vi xã Bát Xát mới.
 - Copy bộ shapefile ranh giới ứng viên vào `data/raw/boundary/batxat_moi_2/`; 5/5 tệp trùng SHA-256 với nguồn và được Git bỏ qua.
+- Lập `docs/IMPLEMENTATION_PLAN.md` để triển khai ROADMAP thành task, phụ thuộc, cổng dữ liệu/bảo mật, kiểm thử và đầu ra theo từng mốc; tài liệu là kế hoạch, không chứng minh các task GIS đã hoàn thành.
 
 ## 3. Kiểm kê môi trường
 
